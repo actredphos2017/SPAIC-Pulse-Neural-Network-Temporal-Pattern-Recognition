@@ -1,0 +1,10 @@
+numpy>=1.19.0
+matplotlib>=3.3.0
+scikit-learn>=0.24.0
+seaborn>=0.11.0
+# SPAIC平台（如果可用）
+# 安装SPAIC: pip install spaic 或从GitHub安装
+# git clone https://github.com/ZhejianglabNCRC/SPAIC.git
+# cd SPAIC
+# python setup.py install
+
