@@ -54,6 +54,95 @@ python snn_temporal_pattern_recognition.py
 ```
 输出结果位于 `results/`，如需快速冒烟测试可运行 `quick_test.py`（小数据快跑）。
 
+终端输出：
+```
+lab at lab-ONDA-H510-VH in ~/Study/Spaic-Study
+$ /home/lab/Study/Spaic-Study/.conda/bin/python /home/lab/Study/Spaic-Study/snn_temporal_pattern_recognition.py
+SPAIC库已加载
+============================================================
+SPAIC平台 - SNN时序模式识别应用
+============================================================
+
+训练参数配置 (优化版本):
+  - 每个模式样本数: 2000
+  - 总样本数: 6000
+  - 隐藏层神经元数: 80
+  - 训练轮数: 30
+  - 每轮训练样本数: 全量(≈4800)
+  - 初始学习率: 0.01 (每5轮衰减2%)
+  - 激活函数: ReLU + Softmax
+  - 损失函数: 交叉熵
+  - 特征提取: 脉冲计数 + 时序差分
+============================================================
+
+[1/5] 生成时序模式数据（大数据集）...
+训练集大小: 4800, 测试集大小: 1200
+
+[2/5] 创建SNN网络...
+网络创建完成
+
+[3/5] 训练网络（优化版本）...
+开始训练SNN网络...
+训练样本数: 4800, 训练轮数: 30
+Epoch 1/30 - Loss: 0.9345, Accuracy: 56.56%        : 0.9345
+Epoch 2/30 - Loss: 0.5491, Accuracy: 89.90%        : 0.5491
+Epoch 3/30 - Loss: 0.2549, Accuracy: 96.73%        : 0.2549
+Epoch 4/30 - Loss: 0.1617, Accuracy: 96.81%        : 0.1617
+Epoch 5/30 - Loss: 0.1206, Accuracy: 97.40%        : 0.1206
+
+学习率衰减至: 0.009800
+Epoch 6/30 - Loss: 0.1035, Accuracy: 97.29%        : 0.1035
+Epoch 7/30 - Loss: 0.0950, Accuracy: 96.94%        : 0.0950
+Epoch 8/30 - Loss: 0.0927, Accuracy: 97.02%        : 0.0927
+Epoch 9/30 - Loss: 0.0885, Accuracy: 97.33%        : 0.0885
+Epoch 10/30 - Loss: 0.0859, Accuracy: 97.12%        : 0.0859
+
+学习率衰减至: 0.009604
+Epoch 11/30 - Loss: 0.0830, Accuracy: 97.19%        : 0.0830
+Epoch 12/30 - Loss: 0.0801, Accuracy: 97.38%        : 0.0801
+Epoch 13/30 - Loss: 0.0798, Accuracy: 97.35%        : 0.0798
+Epoch 14/30 - Loss: 0.0709, Accuracy: 97.44%        : 0.0709
+Epoch 15/30 - Loss: 0.0809, Accuracy: 97.17%        : 0.0809
+
+学习率衰减至: 0.009412
+Epoch 16/30 - Loss: 0.0816, Accuracy: 96.77%        : 0.0816
+Epoch 17/30 - Loss: 0.0768, Accuracy: 96.94%        : 0.0768
+Epoch 18/30 - Loss: 0.0767, Accuracy: 97.17%        : 0.0767
+Epoch 19/30 - Loss: 0.0795, Accuracy: 96.96%        : 0.0795
+Epoch 20/30 - Loss: 0.0740, Accuracy: 97.19%        : 0.0740
+
+学习率衰减至: 0.009224
+Epoch 21/30 - Loss: 0.0805, Accuracy: 96.81%        : 0.0805
+Epoch 22/30 - Loss: 0.0852, Accuracy: 96.65%        : 0.0852
+Epoch 23/30 - Loss: 0.0752, Accuracy: 97.40%        : 0.0752
+Epoch 24/30 - Loss: 0.0722, Accuracy: 97.21%        : 0.0722
+Epoch 25/30 - Loss: 0.0631, Accuracy: 97.92%        : 0.0631
+
+学习率衰减至: 0.009039
+Epoch 26/30 - Loss: 0.0792, Accuracy: 97.15%        : 0.0792
+Epoch 27/30 - Loss: 0.0688, Accuracy: 97.17%        : 0.0688
+Epoch 28/30 - Loss: 0.0671, Accuracy: 97.33%        : 0.0671
+Epoch 29/30 - Loss: 0.0701, Accuracy: 97.27%        : 0.0701
+Epoch 30/30 - Loss: 0.0670, Accuracy: 97.42%        : 0.0670
+训练完成，耗时: 28.08秒
+
+[4/5] 测试网络...
+测试准确率: 100.00%00
+
+[5/5] 生成可视化结果...
+已保存模式图: patterns.png
+已保存训练历史图: training_history.png
+/home/lab/Study/Spaic-Study/.conda/lib/python3.9/site-packages/sklearn/metrics/_classification.py:407: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+已保存混淆矩阵: confusion_matrix.png
+已保存样本预测图: sample_predictions.png
+
+============================================================
+所有任务完成！
+结果已保存到 ./results/ 目录
+============================================================
+```
+
 ---
 > 本实现兼容“无 SPAIC 库”场景，使用简化版本完成训练与可视化；如需切换真实 SPAIC，可在已安装环境中替换前向/后向逻辑以调用官方算子。
 
